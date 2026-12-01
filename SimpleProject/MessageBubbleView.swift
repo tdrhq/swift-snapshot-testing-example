@@ -71,6 +71,11 @@ struct MessageBubbleView: View {
         .padding(.vertical, 9)
         .background(bubbleBackground)
         .clipShape(bubbleShape)
+        .overlay {
+            if !isMine {
+                bubbleShape.stroke(Color.primary.opacity(0.08), lineWidth: 1)
+            }
+        }
     }
 
     private var bubbleShape: UnevenRoundedRectangle {
